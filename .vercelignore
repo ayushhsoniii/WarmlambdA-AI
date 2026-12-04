@@ -1,0 +1,27 @@
+# Local virtual environments & Python caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Frontend dependencies & local build output (Vercel builds frontend cleanly)
+frontend/node_modules/
+frontend/dist/
+
+# Prevent Vercel from treating api/__init__.py as a serverless route module
+api/__init__.py
+
+# Tests, container files, docs, and offline report generation scripts
+tests/
+Dockerfile
+*.docx
+*.md
+generate_*.py
+.vscode/
+.idea/
+*.tmp
+*.log

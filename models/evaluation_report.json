@@ -1,0 +1,186 @@
+{
+  "experiment_config": {
+    "window_size": "1min",
+    "horizon_steps": 1,
+    "safety_factor": 1.25,
+    "min_concurrency": 1,
+    "max_concurrency": 50,
+    "resolved_fixed_concurrency": 4,
+    "enable_burst_adjustment": true,
+    "scale_down_cooldown_windows": 3,
+    "split_rows": {
+      "train": 2005,
+      "val": 429,
+      "test": 430
+    }
+  },
+  "forecast_evaluation": {
+    "overall_test_metrics": {
+      "baseline_rolling_mean": {
+        "mae": 46.0247,
+        "rmse": 72.3289
+      },
+      "baseline_last_value": {
+        "mae": 29.7977,
+        "rmse": 44.6258
+      },
+      "random_forest": {
+        "mae": 20.7164,
+        "rmse": 31.3493
+      }
+    },
+    "by_regime_test_metrics": {
+      "burst": {
+        "windows": 56,
+        "baseline_rolling_mean": {
+          "mae": 159.2852,
+          "rmse": 170.3346
+        },
+        "random_forest": {
+          "mae": 38.4195,
+          "rmse": 48.5522
+        }
+      },
+      "gradual_ramp": {
+        "windows": 90,
+        "baseline_rolling_mean": {
+          "mae": 26.2594,
+          "rmse": 32.9877
+        },
+        "random_forest": {
+          "mae": 20.4618,
+          "rmse": 27.7525
+        }
+      },
+      "periodic": {
+        "windows": 111,
+        "baseline_rolling_mean": {
+          "mae": 48.8257,
+          "rmse": 56.9659
+        },
+        "random_forest": {
+          "mae": 23.224,
+          "rmse": 31.9997
+        }
+      },
+      "quiet": {
+        "windows": 50,
+        "baseline_rolling_mean": {
+          "mae": 9.08,
+          "rmse": 30.3514
+        },
+        "random_forest": {
+          "mae": 8.889,
+          "rmse": 24.1809
+        }
+      },
+      "regular": {
+        "windows": 123,
+        "baseline_rolling_mean": {
+          "mae": 21.4116,
+          "rmse": 31.306
+        },
+        "random_forest": {
+          "mae": 15.3879,
+          "rmse": 25.2419
+        }
+      }
+    }
+  },
+  "policy_comparison": [
+    {
+      "policy": "fixed",
+      "windows_evaluated": 430,
+      "total_invocations": 113345,
+      "simulated_cold_start_sandboxes": 274,
+      "simulated_cold_exposed_invocations": 274,
+      "cold_start_exposure_rate_pct": 0.242,
+      "cold_start_exposure_denominator": "total_invocations",
+      "windows_with_cold_start": 125,
+      "cold_start_window_rate_pct": 29.14,
+      "avg_warm_concurrency": 4.0,
+      "max_warm_concurrency": 4,
+      "min_warm_concurrency": 4,
+      "avg_required_peak_concurrency": 3.635,
+      "avg_idle_warm_concurrency": 1.002,
+      "total_warm_capacity_minutes": 1720.0,
+      "total_idle_capacity_minutes": 431.0,
+      "capacity_utilization_pct": 74.94,
+      "total_concurrency_shortfall": 274,
+      "total_throttled_concurrency": 0
+    },
+    {
+      "policy": "reactive",
+      "windows_evaluated": 430,
+      "total_invocations": 113345,
+      "simulated_cold_start_sandboxes": 128,
+      "simulated_cold_exposed_invocations": 128,
+      "cold_start_exposure_rate_pct": 0.113,
+      "cold_start_exposure_denominator": "total_invocations",
+      "windows_with_cold_start": 112,
+      "cold_start_window_rate_pct": 26.11,
+      "avg_warm_concurrency": 3.612,
+      "max_warm_concurrency": 11,
+      "min_warm_concurrency": 1,
+      "avg_required_peak_concurrency": 3.635,
+      "avg_idle_warm_concurrency": 0.274,
+      "total_warm_capacity_minutes": 1553.0,
+      "total_idle_capacity_minutes": 118.0,
+      "capacity_utilization_pct": 92.4,
+      "total_concurrency_shortfall": 128,
+      "total_throttled_concurrency": 0
+    },
+    {
+      "policy": "predictive_baseline",
+      "windows_evaluated": 430,
+      "total_invocations": 113345,
+      "simulated_cold_start_sandboxes": 38,
+      "simulated_cold_exposed_invocations": 38,
+      "cold_start_exposure_rate_pct": 0.034,
+      "cold_start_exposure_denominator": "total_invocations",
+      "windows_with_cold_start": 34,
+      "cold_start_window_rate_pct": 7.93,
+      "avg_warm_concurrency": 4.298,
+      "max_warm_concurrency": 13,
+      "min_warm_concurrency": 1,
+      "avg_required_peak_concurrency": 3.635,
+      "avg_idle_warm_concurrency": 0.751,
+      "total_warm_capacity_minutes": 1848.0,
+      "total_idle_capacity_minutes": 323.0,
+      "capacity_utilization_pct": 82.52,
+      "total_concurrency_shortfall": 38,
+      "total_throttled_concurrency": 0
+    },
+    {
+      "policy": "predictive",
+      "windows_evaluated": 430,
+      "total_invocations": 113345,
+      "simulated_cold_start_sandboxes": 12,
+      "simulated_cold_exposed_invocations": 12,
+      "cold_start_exposure_rate_pct": 0.011,
+      "cold_start_exposure_denominator": "total_invocations",
+      "windows_with_cold_start": 11,
+      "cold_start_window_rate_pct": 2.56,
+      "avg_warm_concurrency": 4.388,
+      "max_warm_concurrency": 13,
+      "min_warm_concurrency": 1,
+      "avg_required_peak_concurrency": 3.635,
+      "avg_idle_warm_concurrency": 0.781,
+      "total_warm_capacity_minutes": 1887.0,
+      "total_idle_capacity_minutes": 336.0,
+      "capacity_utilization_pct": 82.19,
+      "total_concurrency_shortfall": 12,
+      "total_throttled_concurrency": 0
+    }
+  ],
+  "tradeoff_analysis": [
+    "Cold-Start Exposure vs. Reactive: Predictive (RF) achieved 0.01% cold-start exposure (12 cold sandboxes) compared to 0.11% (128 cold sandboxes) for Reactive scaling.",
+    "Warm Capacity vs. Fixed: Fixed provisioning (4 units) consumed 431.0 idle capacity-minutes, whereas Predictive consumed 336.0 idle capacity-minutes with 82.2% utilization.",
+    "Inherent Trade-off: Pre-warming capacity ahead of bursts plus conservative hysteresis cooldown reduces cold-start exposure but intentionally holds extra warm sandboxes during ramp-downs, increasing average warm concurrency compared to purely reactive scaling.",
+    "Limitation under Unpredictable Spikes: If an instantaneous step-change burst arrives with zero prior precursor signal and exceeds the forecast horizon, predictive models cannot anticipate the first window and will fall back to reactive-like response on that initial spike."
+  ],
+  "disclaimers": {
+    "synthetic_data": "Synthetic-data forecast metrics reflect controlled experimental regimes and do not prove generalization or accuracy on real production serverless workloads.",
+    "simulator_proxy": "Simulated Cold-Start Proxy Notice: Cold-start figures are discrete-time simulation proxies derived from estimated peak concurrent sandbox shortfalls and container reuse within each time window. They are not real cloud provider hardware measurements."
+  }
+}

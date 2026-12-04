@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Reset & Base ───────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  @apply bg-surface-0 text-neutral-200 transition-colors duration-100;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+::selection {
+  background: rgba(108, 140, 255, 0.25);
+  color: #e2e8f0;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.15); }
+
+/* ── Slider thumb ───────────────────────────────────────── */
+input[type="range"] {
+  @apply appearance-none bg-transparent cursor-pointer w-full h-5;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  @apply bg-surface-3 h-1 rounded-full;
+}
+input[type="range"]::-webkit-slider-thumb {
+  @apply appearance-none w-3.5 h-3.5 rounded-full bg-accent border-2 border-surface-0 -mt-[5px] transition-transform;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+}
+
+/* ── Focus ──────────────────────────────────────────────── */
+button:focus-visible, input:focus-visible, select:focus-visible {
+  @apply outline-none ring-1 ring-accent/50 ring-offset-1 ring-offset-surface-0;
+}

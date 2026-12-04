@@ -1,0 +1,29 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Node / Vite frontend build artifacts
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Pytest & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary / scratch files
+*.tmp
+*.log
